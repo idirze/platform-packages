@@ -47,8 +47,7 @@ on:
   workflow_dispatch:
   
 permissions:
-  packages: write
-  contents: write
+  contents: read
 
 # https://docs.github.com/en/actions/using-jobs/using-concurrency
 concurrency:
@@ -63,7 +62,7 @@ jobs:
       oci_package_prefix: ${{ steps.prefix.outputs.oci_package_prefix }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
 
       - name: Get OCI package prefix
         id: prefix

@@ -24,8 +24,7 @@ on:
       - main
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 # https://docs.github.com/en/actions/using-jobs/using-concurrency
 concurrency:
@@ -42,8 +41,11 @@ jobs:
     # Skip the release process in the fork
     # The pull request should come from the same repo (github_token from the fork does not have write permissions)
     if: github.repository_owner == 'OKDP' && github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release-please
 
   publish:
@@ -51,9 +53,7 @@ jobs:
     needs: [release-please]
     if: github.repository_owner == 'OKDP' && needs.release-please.outputs.release_created == 'true'
     permissions:
-      contents: write
       actions: write
-      packages: write
     steps:
       - name: "Build and Publish packages to official registry"
         env:
@@ -63,4 +63,3 @@ jobs:
         run: |
           gh workflow run publish.yml
         shell: bash
-      

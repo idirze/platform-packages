@@ -23,8 +23,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 # https://docs.github.com/en/actions/using-jobs/using-concurrency
 concurrency:
@@ -37,9 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.repository_owner == 'OKDP' && github.event.workflow_run.conclusion == 'success'
     permissions:
-      contents: write
       actions: write
-      packages: write
     steps:
       - name: "Build and Publish packages to official registry"
         env:
@@ -49,4 +46,3 @@ jobs:
         run: |
           gh workflow run publish.yml
         shell: bash
-    
